@@ -1,3 +1,454 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
-:root{--red:#8f1028;--deep:#5d091b;--pink:#f9e8eb;--gold:#c49a55;--ink:#4d1723;--white:#fffdfc}
-*{box-sizing:border-box}html{min-height:100%;background:var(--pink)}body{margin:0;min-height:100vh;color:var(--ink);font-family:Poppins, sans-serif;background:radial-gradient(circle at 15% 15%,#fff 0,transparent 34%),radial-gradient(circle at 85% 80%,#f4cbd3 0,transparent 35%),linear-gradient(135deg,#fffaf9,#f8e3e7);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow-x:hidden}body:before,body:after{content:'❀';position:fixed;color:#c33a55;opacity:.13;font-size:clamp(90px,18vw,220px);pointer-events:none;animation:float 8s ease-in-out infinite}body:before{top:2%;left:2%}body:after{bottom:2%;right:3%;animation-delay:-4s}.invitation{width:min(850px,100%);min-height:590px;position:relative;background:rgba(255,253,252,.88);border:1px solid rgba(196,154,85,.55);border-radius:28px;box-shadow:0 24px 80px rgba(93,9,27,.14);overflow:hidden}.invitation:before{content:'';position:absolute;inset:12px;border:1px solid rgba(196,154,85,.45);border-radius:20px;pointer-events:none}.page{display:none;min-height:590px;padding:76px 9%;text-align:center;align-items:center;justify-content:center;flex-direction:column;position:relative;animation:enter .7s ease both}.page.active{display:flex}.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500}.ornament{font-family:serif;color:var(--gold);font-size:2rem;margin:12px}.page h1,.page h2{font-family:'Cormorant Garamond',serif;color:var(--red);font-weight:600;line-height:1.05;margin:14px 0}.page h1{font-size:clamp(3.4rem,10vw,6.5rem)}.page h1 span,.page h2 span{color:var(--gold);font-style:italic}.page h2{font-size:clamp(2.4rem,6vw,4rem)}.subtitle{font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:var(--deep)}.message{max-width:610px;font-family:'Cormorant Garamond',serif;font-size:1.55rem;line-height:1.65}.primary,.secondary{border:0;border-radius:999px;padding:14px 27px;font:500 .9rem Poppins,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s,background .2s}.primary{background:linear-gradient(135deg,var(--red),var(--deep));color:white;box-shadow:0 9px 24px rgba(143,16,40,.2)}.secondary{background:#f5e4e7;color:var(--red);border:1px solid #e7c4cc}.primary:hover,.secondary:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(93,9,27,.18)}nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}.couple-art{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#8f1028,#f1cbd2);color:white;font-size:5rem;box-shadow:0 12px 30px #8f102833;margin:20px}.family-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:100%;max-width:620px;margin:18px 0}.family-grid article{padding:22px 14px;background:#fff7f7;border:1px solid #eed5d9;border-radius:18px}.family-grid h3{font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:var(--red)}.time,.venue{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--deep)}.countdown{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:24px 0}.countdown div{min-width:85px;padding:15px 12px;background:#fff5f5;border:1px solid #eed5d9;border-radius:14px}.countdown strong,.countdown span{display:block}.countdown strong{font-size:1.7rem;color:var(--red)}.countdown span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#93616b}.link-button{margin-top:8px}footer{width:min(850px,100%);display:flex;justify-content:space-between;align-items:center;padding:15px 8px;color:#93616b;font-size:.8rem}.music-toggle{border:1px solid #e3bdc5;background:#fff;color:var(--red);width:38px;height:38px;border-radius:50%;font-size:1.2rem;cursor:pointer}.music-toggle.playing{background:var(--red);color:white}@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(8deg)}}@media(max-width:600px){body{padding:12px}.invitation,.page{min-height:640px}.page{padding:64px 9%}.family-grid{grid-template-columns:1fr;gap:10px}.family-grid article{padding:12px}.message{font-size:1.3rem}.countdown{gap:7px}.countdown div{min-width:67px;padding:12px 8px}.countdown strong{font-size:1.35rem}footer{padding:12px 4px}}
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap');
+
+:root {
+  --red: #680d1c;
+  --dark-red: #350710;
+  --gold: #c9a45c;
+  --cream: #fffaf4;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--cream);
+  color: var(--dark-red);
+}
+
+.opening {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dark-red);
+  overflow: hidden;
+  transition: visibility 1s;
+}
+
+.opening.hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.door {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 50.5%;
+  background: linear-gradient(135deg, #8b1e2e, #420813);
+  border: 5px solid var(--gold);
+  transition: transform 1.8s ease-in-out;
+}
+
+.door-left {
+  left: 0;
+  border-right: 3px solid var(--gold);
+}
+
+.door-right {
+  right: 0;
+  border-left: 3px solid var(--gold);
+}
+
+.opening.open .door-left {
+  transform: translateX(-100%);
+}
+
+.opening.open .door-right {
+  transform: translateX(100%);
+}
+
+.opening-content {
+  z-index: 2;
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+.opening-content h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  color: var(--gold);
+  margin: 15px 0;
+}
+
+.opening-content button {
+  margin-top: 30px;
+  padding: 14px 30px;
+  background: var(--gold);
+  border: none;
+  color: var(--dark-red);
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 30px;
+}
+
+.gold-text {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+header {
+  background: var(--dark-red);
+  padding: 18px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  color: white;
+  font-size: 30px;
+  text-decoration: none;
+}
+
+.logo span, footer span {
+  color: var(--gold);
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+  background:
+    linear-gradient(rgba(53,7,16,.82), rgba(53,7,16,.88)),
+    radial-gradient(circle at center, #a13b49, #350710);
+  color: white;
+}
+
+.hero-content h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  margin: 20px 0;
+}
+
+.hero-content h1 span,
+.couple-names span {
+  color: var(--gold);
+}
+
+.subtitle {
+  letter-spacing: 2px;
+}
+
+.hero-line {
+  width: 100px;
+  height: 1px;
+  background: var(--gold);
+  margin: 30px auto;
+}
+
+.gold-button {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--dark-red);
+  padding: 14px 25px;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  text-decoration: none;
+  margin-top: 25px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.gold-button:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+.section {
+  padding: 95px 7%;
+  text-align: center;
+}
+
+.section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin: 15px 0 25px;
+  color: var(--red);
+}
+
+.invitation-message {
+  max-width: 650px;
+  margin: 0 auto 25px;
+  line-height: 2;
+  color: #70545a;
+}
+
+.ornament {
+  color: var(--gold);
+  font-size: 40px;
+  margin: 20px;
+}
+
+.couple-names {
+  font-size: clamp(2rem, 5vw, 3rem) !important;
+}
+
+.families {
+  background: #f4e8e3;
+}
+
+.family-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 850px;
+  margin: 40px auto 0;
+}
+
+.family-card {
+  background: white;
+  padding: 45px 20px;
+  border: 1px solid #e4cba8;
+  box-shadow: 0 10px 30px rgba(53,7,16,.06);
+}
+
+.family-icon {
+  font-size: 35px;
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+.family-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  color: var(--red);
+  margin-bottom: 20px;
+}
+
+.family-card p {
+  line-height: 2;
+}
+
+/* Scratch-to-reveal date card */
+.scratch-section {
+  background: linear-gradient(140deg, #fffaf4, #f3e5dc);
+}
+
+.scratch-instruction,
+.scratch-hint {
+  color: #80666a;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.scratch-card {
+  position: relative;
+  width: min(100%, 520px);
+  height: 230px;
+  margin: 35px auto 15px;
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 15px 35px rgba(53,7,16,.12);
+  touch-action: pan-y;
+}
+
+.scratch-reveal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at top right, #fff2d7, transparent 45%),
+    linear-gradient(135deg, #fff, #f9eee6);
+}
+
+.scratch-reveal h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  color: var(--red);
+  margin: 10px 0;
+}
+
+.scratch-reveal p:not(.gold-text) {
+  color: #76565a;
+  font-size: 14px;
+}
+
+.reveal-heart {
+  color: var(--gold);
+  font-size: 25px;
+  margin-top: 8px;
+}
+
+#scratchCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.event-card {
+  max-width: 550px;
+  margin: 35px auto 0;
+  padding: 45px 25px;
+  background: white;
+  border: 1px solid #d8bd8c;
+  box-shadow: 0 12px 35px rgba(53,7,16,.08);
+}
+
+.event-icon {
+  font-size: 45px;
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+.event-label {
+  color: #a17d48;
+  letter-spacing: 3px;
+  font-size: 11px;
+  margin-top: 20px;
+}
+
+.event-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  margin-top: 8px;
+}
+
+.event-divider {
+  width: 70px;
+  height: 1px;
+  background: var(--gold);
+  margin: 20px auto;
+}
+
+.countdown-section {
+  background: var(--dark-red);
+  color: white;
+}
+
+.countdown-section h2 {
+  color: white;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.countdown div {
+  min-width: 110px;
+  padding: 20px 12px;
+  border: 1px solid var(--gold);
+}
+
+.countdown strong {
+  display: block;
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+}
+
+.countdown span {
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.wishes p {
+  max-width: 600px;
+  margin: auto;
+  line-height: 2;
+  color: #70545a;
+}
+
+footer {
+  background: var(--dark-red);
+  color: white;
+  text-align: center;
+  padding: 45px 20px;
+}
+
+footer h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  margin: 10px;
+}
+
+.footer-small {
+  color: #d7b9b9;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+@media (max-width: 650px) {
+  header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav {
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
+  .family-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 70px 20px;
+  }
+
+  .countdown {
+    gap: 10px;
+  }
+
+  .countdown div {
+    min-width: 90px;
+  }
+
+  .scratch-card {
+    height: 215px;
+  }
+}
