@@ -168,19 +168,25 @@ canvas.addEventListener("pointercancel", () => {
 
 setupScratchCard();
 
-// WhatsApp sharing
+
+// WhatsApp sharing with the actual website link
 document.getElementById("shareButton").addEventListener("click", () => {
+
+  const websiteLink = window.location.href;
+
   const message =
     "Assalamu Alaikum! ❤️\n\n" +
-    "We warmly invite you to the Nikah ceremony of\n" +
+    "With the blessings of Allah, we warmly invite you to the Nikah ceremony of\n\n" +
     "Nilha M.R & Muhammed Hashir K\n\n" +
-    "Date: 17 January 2027\n" +
-    "Time: 11:30 AM\n" +
-    "Venue: Lions Community Hall, Kalamasshery\n\n" +
-    "Your presence and duas mean a lot to us. ❤️";
+    "📅 Date: 17 January 2027\n" +
+    "⏰ Time: 11:30 AM\n" +
+    "📍 Venue: Lions Community Hall, Kalamasshery\n\n" +
+    "Please visit our digital Nikah invitation:\n" +
+    websiteLink +
+    "\n\nYour presence and duas mean a lot to us. ❤️";
 
-  window.open(
-    "https://wa.me/?text=" + encodeURIComponent(message),
-    "_blank"
-  );
+  const whatsappURL =
+    "https://wa.me/?text=" + encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
 });
