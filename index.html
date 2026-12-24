@@ -1,79 +1,149 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#8f1028">
-  <meta name="description" content="Digital Nikah invitation for Nilha.M.R and Muhammed Hashir.K — 17 January 2027.">
-  <title>Nilha &amp; Hashir | Nikah Invitation</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nilha & Hashir | Nikah Invitation</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <audio id="backgroundMusic" src="assets/nikahsong.mp4" loop preload="auto"></audio>
-  <main class="invitation">
-    <section class="page active" id="page-1">
-      <p class="eyebrow">Together With Our Families</p>
-      <p class="ornament">❧ ✦ ❧</p>
-      <h1>Nilha <span>&amp;</span> Hashir</h1>
-      <p class="subtitle">You Are Invited To Our Nikah</p>
-      <button class="primary" id="openInvitation">Open Invitation</button>
+
+  <audio id="nikahMusic" loop preload="auto">
+    <source src="assets/nikahsong.mp4" type="audio/mp4">
+  </audio>
+
+  <div class="opening" id="opening">
+    <div class="door door-left"></div>
+    <div class="door door-right"></div>
+    <div class="opening-content">
+      <p class="gold-text">BISMILLAHIR RAHMANIR RAHEEM</p>
+      <h1>Our Nikah</h1>
+      <p>Two hearts, one beautiful journey</p>
+      <button id="openInvitation">Open Invitation ✨</button>
+    </div>
+  </div>
+
+  <header>
+    <a href="#home" class="logo">N <span>&</span> H</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#invitation">Invitation</a>
+      <a href="#families">Families</a>
+      <a href="#scratch">Reveal Date</a>
+      <a href="#event">Event</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="gold-text">WITH THE BLESSINGS OF ALLAH</p>
+        <h1>Nilha <span>&</span> Hashir</h1>
+        <p class="subtitle">A beautiful beginning of forever</p>
+        <div class="hero-line"></div>
+        <p>You're warmly invited to our Nikah</p>
+        <a href="#invitation" class="gold-button">Discover Our Invitation</a>
+      </div>
     </section>
 
-    <section class="page" id="page-2">
-      <p class="eyebrow">A Beautiful Beginning</p>
-      <h2>Nilha <span>&amp;</span> Muhammed Hashir</h2>
-      <p class="message">Two hearts, one beautiful journey, and a day made more special with your presence.</p>
-      <div class="couple-art" aria-label="Decorative red and white wedding illustration">♥</div>
-      <nav><button class="secondary prev">Previous</button><button class="primary next">Next</button></nav>
+    <section class="section invitation" id="invitation">
+      <p class="gold-text">THE BEGINNING OF A NEW CHAPTER</p>
+      <h2>A Blessed Union</h2>
+      <div class="ornament">❦</div>
+      <p class="invitation-message">
+        With the blessings of Almighty Allah and the love of our families,
+        we joyfully invite you to celebrate the Nikah ceremony of
+      </p>
+      <h2 class="couple-names">Nilha M.R <span>&</span> Muhammed Hashir K</h2>
+      <p>Your presence and duas will make our special day even more memorable.</p>
     </section>
 
-    <section class="page" id="page-3">
-      <p class="eyebrow">With The Blessings Of Almighty Allah</p>
-      <h2>A Warm Invitation</h2>
-      <p class="message">With the blessings of Almighty Allah and the love of our families, we cordially invite you to join us in celebrating the beautiful beginning of our new journey.</p>
-      <nav><button class="secondary prev">Previous</button><button class="primary next">Next</button></nav>
-    </section>
-
-    <section class="page" id="page-4">
-      <p class="eyebrow">With Love From Our Families</p>
+    <section class="section families" id="families">
+      <p class="gold-text">WITH LOVE AND BLESSINGS</p>
       <h2>Our Families</h2>
       <div class="family-grid">
-        <article><h3>Bride's Family</h3><p>Mr. Rasheed.M.H</p><p>Mrs. Rahmath.M.K</p></article>
-        <article><h3>Groom's Family</h3><p>Mr. Abdul Kadar</p><p>Mrs. Bushra</p></article>
+        <div class="family-card">
+          <div class="family-icon">❀</div>
+          <h3>Bride's Family</h3>
+          <p>Mr. Rasheed M.H</p>
+          <p>&</p>
+          <p>Mrs. Rahmath M.K</p>
+        </div>
+        <div class="family-card">
+          <div class="family-icon">❀</div>
+          <h3>Groom's Family</h3>
+          <p>Mr. Abdul Kadar</p>
+          <p>&</p>
+          <p>Mrs. Bushra</p>
+        </div>
       </div>
-      <nav><button class="secondary prev">Previous</button><button class="primary next">Next</button></nav>
     </section>
 
-    <section class="page" id="page-5">
-      <p class="eyebrow">Save The Date</p>
-      <h2>17 January 2027</h2>
-      <p class="time">11:30 AM</p>
-      <div class="countdown" aria-live="polite">
-        <div><strong id="days">--</strong><span>Days</span></div>
-        <div><strong id="hours">--</strong><span>Hours</span></div>
-        <div><strong id="minutes">--</strong><span>Minutes</span></div>
-        <div><strong id="seconds">--</strong><span>Seconds</span></div>
+    <section class="section scratch-section" id="scratch">
+      <p class="gold-text">A LITTLE SURPRISE FOR YOU</p>
+      <h2>Scratch to Reveal Our Date</h2>
+      <p class="scratch-instruction">Use your finger or mouse to scratch the golden surface.</p>
+
+      <div class="scratch-card" id="scratchCard">
+        <div class="scratch-reveal">
+          <p class="gold-text">SAVE OUR SPECIAL DAY</p>
+          <h3>17 January 2027</h3>
+          <p>Sunday · 11:30 AM</p>
+          <span class="reveal-heart">♡</span>
+        </div>
+        <canvas id="scratchCanvas" aria-label="Scratch here to reveal the wedding date"></canvas>
       </div>
-      <nav><button class="secondary prev">Previous</button><button class="primary next">Next</button></nav>
+      <p class="scratch-hint">✦ Scratch gently to reveal the date ✦</p>
     </section>
 
-    <section class="page" id="page-6">
-      <p class="eyebrow">Join Us</p>
-      <h2>Wedding Venue</h2>
-      <p class="venue">Lions Community Hall<br>Kalamasshery</p>
-      <a class="primary link-button" href="https://share.google/aimode/qFM9owwtveMpqxGdt" target="_blank" rel="noopener">View Location</a>
-      <nav><button class="secondary prev">Previous</button><button class="primary next">Next</button></nav>
+    <section class="section event" id="event">
+      <p class="gold-text">SAVE THE DATE</p>
+      <h2>The Nikah Ceremony</h2>
+      <div class="event-card">
+        <div class="event-icon">♡</div>
+        <p class="event-label">DATE</p>
+        <h3>17 January 2027</h3>
+        <div class="event-divider"></div>
+        <p class="event-label">TIME</p>
+        <h3>11:30 AM</h3>
+        <div class="event-divider"></div>
+        <p class="event-label">VENUE</p>
+        <h3>Lions Community Hall</h3>
+        <p>Kalamasshery</p>
+        <a class="gold-button" target="_blank" rel="noopener"
+           href="https://share.google/Qjz2QyMcFRv9sTeOb">
+          View Location
+        </a>
+      </div>
     </section>
 
-    <section class="page" id="page-7">
-      <p class="ornament">❧ ✦ ❧</p>
-      <h2>We Look Forward To Celebrating With You</h2>
-      <p class="message">Your presence and prayers will make our special day even more meaningful.</p>
-      <button class="primary" id="shareWhatsApp">Share Invitation on WhatsApp</button>
-      <nav><button class="secondary prev">Previous</button><button class="secondary" id="backToStart">Back to Start</button></nav>
+    <section class="section countdown-section">
+      <p class="gold-text">COUNTING DOWN TO OUR SPECIAL DAY</p>
+      <h2>Until We Say Qubool</h2>
+      <div class="countdown">
+        <div><strong id="days">00</strong><span>Days</span></div>
+        <div><strong id="hours">00</strong><span>Hours</span></div>
+        <div><strong id="minutes">00</strong><span>Minutes</span></div>
+        <div><strong id="seconds">00</strong><span>Seconds</span></div>
+      </div>
+    </section>
+
+    <section class="section wishes">
+      <div class="ornament">❦</div>
+      <h2>Your Duas Mean Everything</h2>
+      <p>May Allah bless this beautiful beginning with love, peace, happiness and endless barakah.</p>
+      <button class="gold-button" id="shareButton">Share Our Invitation ♡</button>
     </section>
   </main>
-  <footer><span>With love, Nilha &amp; Hashir</span><button id="musicToggle" class="music-toggle" aria-label="Toggle background music" title="Toggle music">♫</button></footer>
+
+  <footer>
+    <p>Made with love</p>
+    <h2>Nilha <span>&</span> Hashir</h2>
+    <p>17 January 2027</p>
+    <p class="footer-small">May Allah bless our journey together.</p>
+  </footer>
+
   <script src="script.js"></script>
 </body>
 </html>
